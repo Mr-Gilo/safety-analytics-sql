@@ -38,7 +38,7 @@ realistic flag rates by risk tier, human review sampling, and false positive rat
 ## Analytical Patterns
 
 **Prevalence Estimation:** Estimates true violation rates by combining 
-raw flag rates with classifier precision from human review samples — 
+raw flag rates with classifier precision from human review samples, 
 correcting for sampling bias in manual review workflows.
 
 **Risk Profiling:** Computes composite risk scores per user using 
@@ -92,14 +92,14 @@ python analysis.py
 This project directly models the analytical work described in 
 AI Safety data science roles:
 
-- **Prevalence estimation** — quantifying violation rates across products
-- **Risk profiling** — identifying high-risk users for review prioritisation  
-- **Temporal monitoring** — detecting spikes in harmful behaviour
-- **FP/FN analysis** — navigating false positive / false negative tradeoffs
-- **Cohort analysis** — understanding which user segments drive safety risk
-- **Session anomalies** — detecting coordinated or automated misuse
+- **Prevalence estimation** - quantifying violation rates across products
+- **Risk profiling** - identifying high-risk users for review prioritisation  
+- **Temporal monitoring** - detecting spikes in harmful behaviour
+- **FP/FN analysis** - navigating false positive / false negative tradeoffs
+- **Cohort analysis** - understanding which user segments drive safety risk
+- **Session anomalies** - detecting coordinated or automated misuse
 
-## Related Projects
+## Other/Related Projects
 
 - [pdf-extractor](https://github.com/Mr-Gilo/pdf-extractor)
 - [rag-document-assistant](https://github.com/Mr-Gilo/rag-document-assistant)  
