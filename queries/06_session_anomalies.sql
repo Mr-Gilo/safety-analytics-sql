@@ -37,17 +37,28 @@ session_metrics AS (
              s.is_vpn, s.is_suspicious_session, s.ip_country, u.country
 ),
 
--- Step 2: Platform-wide session statistics for comparison
-platform_stats AS (
+-- Step 2a: Compute means first (Because SQLite cannot nest window functions)
+mean_stats AS (
     SELECT
         AVG(interactions_per_min)       AS avg_velocity,
         AVG(session_flag_rate)          AS avg_flag_rate,
-        AVG(n_interactions)             AS avg_interactions,
-        -- Use approximate standard deviation
-        AVG(ABS(interactions_per_min - AVG(interactions_per_min) OVER ()))
-                                        AS approx_std_velocity
+        AVG(n_interactions)             AS avg_interactions
     FROM session_metrics
     WHERE n_interactions > 0
+),
+
+-- Step 2b: Compute approximate std using pre-computed means
+platform_stats AS (
+    SELECT
+        m.avg_velocity,
+        m.avg_flag_rate,
+        m.avg_interactions,
+        AVG(ABS(sm.interactions_per_min - m.avg_velocity))
+                                        AS approx_std_velocity
+    FROM session_metrics sm
+    CROSS JOIN mean_stats m
+    WHERE sm.n_interactions > 0
+    GROUP BY m.avg_velocity, m.avg_flag_rate, m.avg_interactions
 ),
 
 -- Step 3: Score each session for anomalousness
